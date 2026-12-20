@@ -1,0 +1,18 @@
+package com.learning;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestClient;
+
+@RestController
+public class CircuitBreakerController {
+
+	@Autowired
+	private RestClient restClient;
+	
+	@GetMapping("/sample-api")
+	public String getResult() {
+		return restClient.get().uri("http://localhost:8080/br").retrieve().body(String.class);
+	}
+}
